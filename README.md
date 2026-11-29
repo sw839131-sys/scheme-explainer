@@ -36,4 +36,4 @@ Many citizens, especially farmers and first-time applicants, find scheme notices
 - Free Gemini quota is limited, so answers may stop when the daily limit is reached.
 
 ## Credits
-Built for the IDEA//FORGE online hackathon (Track 1: Civic Pulse). Uses the Gemini API. I used AI assistants (ChatGPT and Claude) to help write and debug the code.
+Built for practice, inspired by the IDEA//FORGE hackathon problem statement
