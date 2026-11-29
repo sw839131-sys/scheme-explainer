@@ -1,48 +1,39 @@
 # Government Scheme Explainer
 
-An AI-powered web app that explains government schemes, notices and policies in simple language, in the user's own language.
+An AI web app that explains government schemes and notices in simple Marathi, Hindi or English, checks eligibility, and reads the answer aloud.
 
 **Live demo:** https://scheme-explainer.onrender.com
-(The first load can take about 50 seconds because the free server wakes up.)
+(Free hosting: the first load can take about 50 seconds if the server was idle.)
 
-Built for the IDEA//FORGE Online Hackathon, Track 1: Civic Pulse, Digital Governance & Public Information (Problem: Multilingual Policy, Rights & Scheme Explainer).
+> Independent student project. This is not an official government website.
 
 ## The problem
-
-Government notices and scheme rules are often written in difficult, formal English. Many citizens, especially in rural areas, cannot easily understand whether a scheme applies to them, what documents they need or how to apply.
+Many citizens, especially farmers and first-time applicants, find scheme notices hard to understand because they are written in complex English. As a result, people miss schemes they are eligible for.
 
 ## What it does
-
-- Paste a government scheme or notice.
-- Choose a language: Marathi, Hindi or English.
-- Get a simple explanation: what the scheme is, who is eligible, benefits, documents required and how to apply.
-- The AI is told to use only the pasted text. If something is missing, it says "Not mentioned in the text" instead of guessing.
+- **Explain:** paste a scheme or notice and get a simple summary in Marathi, Hindi or English (what it is, who is eligible, benefits, documents, how to apply).
+- **Eligibility check:** the AI makes 4 yes/no questions from the scheme's own rules, then gives a decision with reasons.
+- **Voice:** a Listen button reads the answer aloud using the browser's speech synthesis.
+- **Grounded answers:** the AI is told to use only the pasted text and to say "Not mentioned in the text" otherwise.
+- **Backup models:** if one Gemini model is busy or out of quota, the server tries the next one.
 
 ## Tech stack
+- Node.js (plain HTTP server), HTML, CSS, JavaScript
+- Google Gemini API (with fallback models)
+- Browser Web Speech API (text to speech)
+- Hosted on Render
 
-- Frontend: HTML, CSS, JavaScript
-- Backend: Node.js
-- AI: Google Gemini API
-- Hosting: Render
-- The API key stays on the server and is never exposed in the browser.
+## Run locally
+1. Install Node.js 20 or newer.
+2. Create a `.env` file with: `GEMINI_API_KEY=your_key`
+3. Run: `node --env-file=.env server.js`
+4. Open http://localhost:3000
 
-## Run it locally
+## Limitations
+- Works on text you paste (no PDF or photo upload yet).
+- Marathi voice depends on the device; if it is missing, a Hindi voice is used.
+- AI can make mistakes. Always confirm details on the official website.
+- Free Gemini quota is limited, so answers may stop when the daily limit is reached.
 
-1. Install Node.js (version 20 or higher).
-2. Clone this repository:
-   git clone https://github.com/sw839131-sys/scheme-explainer.git
-   cd scheme-explainer
-3. Get a free Gemini API key from https://aistudio.google.com
-4. Create a file named `.env` in the project folder with this line:
-   GEMINI_API_KEY=your_key_here
-5. Start the server:
-   node --env-file=.env server.js
-6. Open http://localhost:3000
-
-## Disclaimer
-
-This tool gives a simplified explanation for understanding only. Always confirm details on the official government website before applying.
-
-## Author
-
-Sanket Wankhade, 3rd-year IT student
+## Credits
+Built for the IDEA//FORGE online hackathon (Track 1: Civic Pulse). Uses the Gemini API. I used AI assistants (ChatGPT and Claude) to help write and debug the code.
